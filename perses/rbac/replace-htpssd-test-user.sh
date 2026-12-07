@@ -98,7 +98,7 @@
     oc -n openshift-monitoring policy add-role-to-user monitoring-alertmanager-edit ${USER1}
     
     # echo "${GREEN}Granting policy add-role-to-user cluster-monitoring-view ${ENDCOLOR} " 
-    # oc -n ${NAMESPACE} policy add-role-to-user cluster-monitoring-view  ${USER1}
+    oc -n ${NAMESPACE} policy add-role-to-user cluster-monitoring-view  ${USER1}
 
 # Apply permissions to test-user - you must be logged in a cluster administratior (e.g. kubeadmin)
     echo "\n** Granting permission for  \n user: ${GREEN} ${USER2}  ${ENDCOLOR}   \n namepsace: ${GREEN} ${NAMESPACE} ${ENDCOLOR}\n "
@@ -116,7 +116,7 @@
     oc -n openshift-monitoring policy add-role-to-user monitoring-alertmanager-edit ${USER2}
     
     # echo "${GREEN}Granting policy add-role-to-user cluster-monitoring-view ${ENDCOLOR} " 
-    # oc -n ${NAMESPACE} policy add-role-to-user cluster-monitoring-view  ${USER1}
+    oc -n ${NAMESPACE} policy add-role-to-user cluster-monitoring-view  ${USER2}
 
 # Apply permissions to test-user - you must be logged in a cluster administratior (e.g. kubeadmin)
     echo "\n** Granting permission for  \n user: ${GREEN} ${USER3}  ${ENDCOLOR}   \n namepsace: ${GREEN} ${NAMESPACE} ${ENDCOLOR}\n "
@@ -137,7 +137,7 @@
     oc -n openshift-monitoring policy add-role-to-user monitoring-alertmanager-edit ${USER3}
     
     # echo "${GREEN}Granting policy add-role-to-user cluster-monitoring-view ${ENDCOLOR} " 
-    # oc -n ${NAMESPACE} policy add-role-to-user cluster-monitoring-view  ${USER3}
+    oc -n ${NAMESPACE} policy add-role-to-user cluster-monitoring-view  ${USER3}
 
 # Apply permissions to test-user - you must be logged in a cluster administratior (e.g. kubeadmin)
     echo "\n** Granting permission for  \n user: ${GREEN} ${USER4}  ${ENDCOLOR}   \n namepsace: ${GREEN} ${NAMESPACE} ${ENDCOLOR}\n "
@@ -158,7 +158,7 @@
     oc -n openshift-monitoring policy add-role-to-user monitoring-alertmanager-edit ${USER4}
     
     # echo "${GREEN}Granting policy add-role-to-user cluster-monitoring-view ${ENDCOLOR} " 
-    # oc -n ${NAMESPACE} policy add-role-to-user cluster-monitoring-view  ${USER4}
+    oc -n ${NAMESPACE} policy add-role-to-user cluster-monitoring-view  ${USER4}
 
 # Apply permissions to test-user - you must be logged in a cluster administratior (e.g. kubeadmin)
     echo "\n** Granting permission for  \n user: ${GREEN} ${USER5}  ${ENDCOLOR}   \n namepsace: ${GREEN} ${NAMESPACE} ${ENDCOLOR}\n "
@@ -179,7 +179,7 @@
     oc -n openshift-monitoring policy add-role-to-user monitoring-alertmanager-edit ${USER5}
     
     # echo "${GREEN}Granting policy add-role-to-user cluster-monitoring-view ${ENDCOLOR} " 
-    # oc -n ${NAMESPACE} policy add-role-to-user cluster-monitoring-view  ${USER5}
+    oc -n ${NAMESPACE} policy add-role-to-user cluster-monitoring-view  ${USER5}
 
 # Apply permissions to test-user - you must be logged in a cluster administratior (e.g. kubeadmin)
     echo "\n** Granting permission for  \n user: ${GREEN} ${USER6}  ${ENDCOLOR}   \n namepsace: ${GREEN} ${NAMESPACE} ${ENDCOLOR}\n "
