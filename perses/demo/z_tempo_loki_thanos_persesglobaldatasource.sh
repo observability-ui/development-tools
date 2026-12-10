@@ -84,3 +84,29 @@ spec:
         type: file
         certPath: /ca/service-ca.crt
 EOF
+
+oc apply -f - <<EOF
+apiVersion: perses.dev/v1alpha2
+kind: PersesGlobalDatasource
+metadata:
+  name: alertmanager-datasource
+spec:
+  config:
+    display:
+      name: "AlertManager Datasource"
+    default: true
+    plugin:
+      kind: "AlertManagerDatasource"
+      spec:
+        proxy:
+          kind: HTTPProxy
+          spec:
+            url: https://alertmanager-main.openshift-monitoring.svc.cluster.local:9094
+            secret: alertmanager-datasource-secret
+  client:
+    tls:
+      enable: true
+      caCert:
+        type: file
+        certPath: /ca/service-ca.crt
+EOF
