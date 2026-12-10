@@ -816,6 +816,11 @@ metadata:
   name: distributed-tracing
 spec:
   type: DistributedTracing
+  distributedTracing:
+    timeout: 30s
+    tempoStack:
+      name: platform
+      namespace: openshift-tracing
 EOF
 
 echo "Wait for UIPlugin Available and console plugin workload in ${COO_NS}"
