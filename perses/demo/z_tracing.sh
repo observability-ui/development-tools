@@ -307,7 +307,9 @@ wait_until "deployment seaweedfs in ${NS_TRACING}" "${ROLLOUT_TIMEOUT}" \
 "${OC_KC[@]}" rollout status deployment/seaweedfs -n "$NS_TRACING" --timeout="${ROLLOUT_TIMEOUT}s"
 
 echo "Create Tempo bucket in SeaweedFS"
-"${OC_KC[@]}" run -n "$NS_TRACING" create-tempo-bucket --image=amazon/aws-cli:latest --restart=Never --rm -i --env="AWS_ACCESS_KEY_ID=tempo-user" --env="AWS_SECRET_ACCESS_KEY=tempo-secret-key" --command -- sh -c "aws --endpoint-url=http://seaweedfs:8333 s3 mb s3://tempo || true" || echo "Warning: bucket creation may have failed (continuing)"
+_seaweed_pod=$("${OC_KC[@]}" get pod -n "$NS_TRACING" -l app.kubernetes.io/name=seaweedfs -o name | head -1)
+"${OC_KC[@]}" exec -n "$NS_TRACING" "$_seaweed_pod" -- curl -sf -X POST http://localhost:8888/buckets/tempo/ \
+  || echo "Warning: bucket creation may have failed (continuing)"
 
 echo "=== Apply user workload monitoring ConfigMap (cluster-admin may be required) ==="
 if ! "${OC_KC[@]}" apply -f - <<'EOF'
